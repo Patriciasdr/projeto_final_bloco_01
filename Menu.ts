@@ -1,13 +1,13 @@
 import readlinesync = require("readline-sync");
+import { LivroController } from "./src/controller/LivroController";
+
+
 
 export function main() {
-
-    let livros: any[] = [];
-    let carrinho: any[] = [];
+    const controller = new LivroController();
     let opcao: number;
 
     while (true) {
-
         console.log("*****************************************************");
         console.log("                                                     ");
         console.log("                 E-COMMERCE DE LIVROS               ");
@@ -27,56 +27,76 @@ export function main() {
         console.log("*****************************************************");
         console.log("                                                     ");
 
-        console.log("Entre com a opção desejada: ");
-        opcao = readlinesync.questionInt("");
+        opcao = readlinesync.questionInt("Entre com a opção desejada: ");
 
-        if (opcao == 0) {
+        if (opcao === 0) {
             console.log("\nObrigado por visitar nosso E-commerce de livros!");
             sobre();
             process.exit(0);
         }
 
         switch (opcao) {
-            case 1:
-                console.log("\n\nCadastrar livro\n\n");
-                
+            case 1: // Cadastrar
+                console.log("\nCadastrar livro\n");
+    
+                const titulo = readlinesync.question("Título: ");
+                const autor = readlinesync.question("Autor: ");
+                const preco = readlinesync.questionFloat("Preço: R$");
+                const tamanhoMB = readlinesync.questionFloat("Tamanho em MB: ");
+                controller.cadastrar(titulo, autor, preco, tamanhoMB);
                 break;
-            case 2:
-                console.log("\n\nListar livros\n\n");
-                
+
+            case 2: // Listar
+                console.log("\nListar livros\n");
+                controller.listarTodos();
                 break;
-            case 3:
-                console.log("\n\nAtualizar livro\n\n");
-                
+
+            case 3: // Atualizar
+                console.log("\nAtualizar livro\n");
+                const idAtualizar = readlinesync.questionInt("ID do livro a atualizar: ");
+                const novoTitulo = readlinesync.question("Novo título: ");
+                const novoAutor = readlinesync.question("Novo autor: ");
+                const novoPreco = readlinesync.questionFloat("Novo preço: R$");
+                const novoTamanho = readlinesync.questionFloat("Novo tamanho em MB: ");
+                controller.atualizar(idAtualizar, novoTitulo, novoAutor, novoPreco, novoTamanho);
                 break;
-            case 4:
-                console.log("\n\nRemover livro\n\n");
-                
+
+            case 4: // Remover
+                console.log("\nRemover livro\n");
+                const idRemover = readlinesync.questionInt("ID do livro a remover: ");
+                controller.deletar(idRemover);
                 break;
-            case 5:
-                console.log("\n\nAdicionar livro ao carrinho\n\n");
-                
+
+            case 5: // Adicionar ao carrinho
+                console.log("\nAdicionar livro ao carrinho\n");
+                const idCarrinhoAdd = readlinesync.questionInt("ID do livro: ");
+                controller.adicionarAoCarrinho(idCarrinhoAdd);
                 break;
-            case 6:
-                console.log("\n\nRemover livro do carrinho\n\n");
-                
+
+            case 6: // Remover do carrinho
+                console.log("\nRemover livro do carrinho\n");
+                const idCarrinhoRemove = readlinesync.questionInt("ID do livro: ");
+                controller.removerDoCarrinho(idCarrinhoRemove);
                 break;
-            case 7:
-                console.log("\n\nVer carrinho\n\n");
-                
+
+            case 7: // Ver carrinho
+                console.log("\nVer carrinho\n");
+                controller.verCarrinho();
                 break;
-            case 8:
-                console.log("\n\nFinalizar compra\n\n");
-                
+
+            case 8: // Finalizar compra
+                console.log("\nFinalizar compra\n");
+                controller.finalizarCompra();
                 break;
+
             default:
                 console.log("\nOpção Inválida!\n");
                 break;
         }
+
+        console.log("\n"); // Espaço entre operações
     }
-
 }
-
 
 export function sobre(): void {
     console.log("\n*****************************************************");
