@@ -36,7 +36,7 @@ export function main() {
         }
 
         switch (opcao) {
-            case 1: // Cadastrar
+            case 1: 
                 console.log("\nCadastrar livro\n");
     
                 const titulo = readlinesync.question("Título: ");
@@ -46,12 +46,12 @@ export function main() {
                 controller.cadastrar(titulo, autor, preco, tamanhoMB);
                 break;
 
-            case 2: // Listar
+            case 2: 
                 console.log("\nListar livros\n");
                 controller.listarTodos();
                 break;
 
-            case 3: // Atualizar
+            case 3: 
                 console.log("\nAtualizar livro\n");
                 const idAtualizar = readlinesync.questionInt("ID do livro a atualizar: ");
                 const novoTitulo = readlinesync.question("Novo título: ");
@@ -61,30 +61,30 @@ export function main() {
                 controller.atualizar(idAtualizar, novoTitulo, novoAutor, novoPreco, novoTamanho);
                 break;
 
-            case 4: // Remover
+            case 4:
                 console.log("\nRemover livro\n");
                 const idRemover = readlinesync.questionInt("ID do livro a remover: ");
                 controller.deletar(idRemover);
                 break;
 
-            case 5: // Adicionar ao carrinho
+            case 5: 
                 console.log("\nAdicionar livro ao carrinho\n");
                 const idCarrinhoAdd = readlinesync.questionInt("ID do livro: ");
                 controller.adicionarAoCarrinho(idCarrinhoAdd);
                 break;
 
-            case 6: // Remover do carrinho
+            case 6: 
                 console.log("\nRemover livro do carrinho\n");
                 const idCarrinhoRemove = readlinesync.questionInt("ID do livro: ");
                 controller.removerDoCarrinho(idCarrinhoRemove);
                 break;
 
-            case 7: // Ver carrinho
+            case 7: 
                 console.log("\nVer carrinho\n");
                 controller.verCarrinho();
                 break;
 
-            case 8: // Finalizar compra
+            case 8: 
                 console.log("\nFinalizar compra\n");
                 controller.finalizarCompra();
                 break;
@@ -94,7 +94,7 @@ export function main() {
                 break;
         }
 
-        console.log("\n"); // Espaço entre operações
+        console.log("\n"); 
     }
 }
 
