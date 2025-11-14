@@ -1,8 +1,6 @@
 import readlinesync = require("readline-sync");
 import { LivroController } from "./src/controller/LivroController";
 
-
-
 export function main() {
     const controller = new LivroController();
     let opcao: number;
@@ -36,28 +34,31 @@ export function main() {
         }
 
         switch (opcao) {
-            case 1: 
+
+            case 1:
                 console.log("\nCadastrar livro\n");
-    
+
                 const titulo = readlinesync.question("Título: ");
                 const autor = readlinesync.question("Autor: ");
                 const preco = readlinesync.questionFloat("Preço: R$");
                 const tamanhoMB = readlinesync.questionFloat("Tamanho em MB: ");
+
                 controller.cadastrar(titulo, autor, preco, tamanhoMB);
                 break;
 
-            case 2: 
+            case 2:
                 console.log("\nListar livros\n");
                 controller.listarTodos();
                 break;
 
-            case 3: 
+            case 3:
                 console.log("\nAtualizar livro\n");
                 const idAtualizar = readlinesync.questionInt("ID do livro a atualizar: ");
                 const novoTitulo = readlinesync.question("Novo título: ");
                 const novoAutor = readlinesync.question("Novo autor: ");
                 const novoPreco = readlinesync.questionFloat("Novo preço: R$");
                 const novoTamanho = readlinesync.questionFloat("Novo tamanho em MB: ");
+
                 controller.atualizar(idAtualizar, novoTitulo, novoAutor, novoPreco, novoTamanho);
                 break;
 
@@ -67,24 +68,24 @@ export function main() {
                 controller.deletar(idRemover);
                 break;
 
-            case 5: 
+            case 5:
                 console.log("\nAdicionar livro ao carrinho\n");
                 const idCarrinhoAdd = readlinesync.questionInt("ID do livro: ");
                 controller.adicionarAoCarrinho(idCarrinhoAdd);
                 break;
 
-            case 6: 
+            case 6:
                 console.log("\nRemover livro do carrinho\n");
                 const idCarrinhoRemove = readlinesync.questionInt("ID do livro: ");
                 controller.removerDoCarrinho(idCarrinhoRemove);
                 break;
 
-            case 7: 
+            case 7:
                 console.log("\nVer carrinho\n");
                 controller.verCarrinho();
                 break;
 
-            case 8: 
+            case 8:
                 console.log("\nFinalizar compra\n");
                 controller.finalizarCompra();
                 break;
@@ -94,7 +95,7 @@ export function main() {
                 break;
         }
 
-        console.log("\n"); 
+        console.log("\n");
     }
 }
 

@@ -2,14 +2,11 @@ import { Livro } from "../model/Livro";
 
 export interface LivroRepository {
 
-    // CRUD de Livros
-    cadastrar(livro: Livro): void;
+    cadastrar(titulo: string, autor: string, preco: number, tamanhoMB: number): void;
     listarTodos(): void;
-    procurarPorId(id: number): void;
-    atualizar(livro: Livro): void;
+    atualizar(id: number, titulo: string, autor: string, preco: number, tamanhoMB: number): void;
     deletar(id: number): void;
 
-    // Métodos do Carrinho
     adicionarAoCarrinho(id: number): void;
     removerDoCarrinho(id: number): void;
     verCarrinho(): void;
